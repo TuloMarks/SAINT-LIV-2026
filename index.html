@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAINT-LIV // 2026 MIAMI-SA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;600&display=swap');
+
+        :root {
+            --gold: #D4AF37;
+            --violet: #2D0054;
+            --noir: #050505;
+        }
+
+        body {
+            background-color: var(--noir);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .heading-font { font-family: 'Syncopate', sans-serif; }
+
+        /* --- CSS ART: DIGITAL DIAMOND LOGO --- */
+        .logo-diamond {
+            width: 40px;
+            height: 40px;
+            position: relative;
+            background: var(--gold);
+            transform: rotate(45deg);
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            overflow: hidden;
+        }
+        .logo-diamond::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            animation: shine 3s infinite;
+        }
+
+        /* --- CSS ART: GLOWING GRID FLOOR --- */
+        .perspective-grid {
+            perspective: 500px;
+            position: absolute;
+            bottom: 0; left: 0; width: 100%; height: 50%;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0.3;
+        }
+        .grid-lines {
+            width: 200%; height: 200%;
+            position: absolute;
+            bottom: -50%; left: -50%;
+            background-image: 
+                linear-gradient(to right, var(--gold) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--gold) 1px, transparent 1px);
+            background-size: 60px 60px;
+            transform: rotateX(60deg);
+            animation: moveGrid 10s linear infinite;
+        }
+
+        /* --- CSS ART: FLOATING VIOLET ORBS --- */
+        .orb {
+            position: absolute;
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, var(--violet) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(60px);
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        @keyframes shine {
+            to { left: 200%; }
+        }
+        @keyframes moveGrid {
+            from { transform: rotateX(60deg) translateY(0); }
+            to { transform: rotateX(60deg) translateY(60px); }
+        }
+
+        .gold-border {
+            border: 1px solid var(--gold);
+            position: relative;
+        }
+        .gold-border::before {
+            content: '';
+            position: absolute;
+            top: -5px; left: -5px; width: 10px; height: 10px;
+            background: var(--gold);
+        }
+
+        .clip-path-card {
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 85% 100%, 0 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="orb top-[-100px] left-[-100px]"></div>
+    <div class="orb bottom-[10%] right-[-100px]" style="background: radial-gradient(circle, #4A00E0 0%, transparent 70%);"></div>
+    <div class="perspective-grid">
+        <div class="grid-lines"></div>
+    </div>
+
+    <nav class="fixed w-full z-50 border-b border-white/10 bg-black/80 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-6 h-24 flex justify-between items-center">
+            <div class="flex items-center gap-4">
+                <div class="logo-diamond"></div>
+                <span class="heading-font text-xl font-bold tracking-[0.3em]">SAINT<span class="text-[#D4AF37]">LIV</span></span>
+            </div>
+            <div class="hidden lg:flex gap-12 text-[10px] font-bold uppercase tracking-[0.4em]">
+                <a href="#" class="hover:text-[#D4AF37] transition">The Experience</a>
+                <a href="#" class="hover:text-[#D4AF37] transition">VIP Tables</a>
+                <a href="#" class="hover:text-[#D4AF37] transition">Schedule</a>
+            </div>
+            <button class="gold-border px-8 py-3 text-[10px] font-black uppercase tracking-widest bg-transparent hover:bg-[#D4AF37] hover:text-black transition-all">
+                Membership
+            </button>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col items-center justify-center text-center px-6 pt-24">
+        <div class="z-10">
+            <h2 class="heading-font text-[10px] tracking-[1em] text-[#D4AF37] mb-6 uppercase">Miami // Johannesburg</h2>
+            <h1 class="heading-font text-5xl md:text-8xl font-bold leading-none tracking-tighter mb-8">
+                THE APEX OF<br>
+                <span class="italic">NIGHTLIFE</span>
+            </h1>
+            <div class="flex flex-col md:flex-row gap-6 justify-center">
+                <button class="bg-[#D4AF37] text-black px-12 py-5 font-bold uppercase text-xs tracking-widest hover:brightness-110">
+                    Book a Table
+                </button>
+                <button class="border border-white/20 px-12 py-5 font-bold uppercase text-xs tracking-widest backdrop-blur-md hover:bg-white hover:text-black">
+                    View Lineup
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative py-32 px-6 bg-black">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-1">
+                <div class="group relative p-12 bg-[#0a0a0a] border border-white/5 clip-path-card hover:border-[#D4AF37]/50 transition-all">
+                    <div class="mb-8">
+                        <div class="w-8 h-8 border border-[#D4AF37] relative rotate-45 group-hover:bg-[#D4AF37] transition-colors"></div>
+                    </div>
+                    <h3 class="heading-font text-lg mb-4">VVIP ATRIUM</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed uppercase tracking-tighter">Elevated private suites with dedicated concierge service and panoramic views of the main floor.</p>
+                </div>
+
+                <div class="group relative p-12 bg-[#111] border-x-0 border-y border-[#D4AF37]/30 clip-path-card">
+                    <div class="mb-8">
+                        <div class="w-8 h-8 rounded-full border border-[#D4AF37] flex items-center justify-center">
+                            <div class="w-4 h-4 rounded-full bg-[#D4AF37] animate-ping"></div>
+                        </div>
+                    </div>
+                    <h3 class="heading-font text-lg mb-4 text-[#D4AF37]">SONIC ARCHITECTURE</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed uppercase tracking-tighter">Custom-engineered spatial audio systems designed for the 2026 acoustic landscape.</p>
+                </div>
+
+                <div class="group relative p-12 bg-[#0a0a0a] border border-white/5 clip-path-card hover:border-[#D4AF37]/50 transition-all">
+                    <div class="mb-8">
+                        <div class="w-10 h-2 bg-[#D4AF37] mb-1"></div>
+                        <div class="w-6 h-2 bg-[#D4AF37]"></div>
+                    </div>
+                    <h3 class="heading-font text-lg mb-4">CURATED LINEUP</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed uppercase tracking-tighter">International residents from the world's most exclusive underground circuits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 border-t border-white/10 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="flex items-center gap-4">
+                <div class="logo-diamond scale-75"></div>
+                <span class="heading-font text-sm tracking-[0.5em]">SAINT-LIV</span>
+            </div>
+            <div class="flex gap-8 opacity-50 text-[10px] uppercase font-bold tracking-widest">
+                <a href="#">Instagram</a>
+                <a href="#">Privé</a>
+                <a href="#">Contact</a>
+            </div>
+            <div class="text-[9px] text-gray-600 uppercase tracking-widest">
+                © 2026 // The Saint Collective // Miami - Johannesburg
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple Interaction for Cursor Glow
+        document.addEventListener('mousemove', (e) => {
+            const orbs = document.querySelectorAll('.orb');
+            orbs.forEach((orb, index) => {
+                const speed = (index + 1) * 0.02;
+                const x = (window.innerWidth - e.pageX * speed) / 100;
+                const y = (window.innerHeight - e.pageY * speed) / 100;
+                orb.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
